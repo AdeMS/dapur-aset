@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AdeMS\Dapur\Asset;
 
+use AdeMS\Dapur\Database\IdBaru;
 use Laminas\Db\Adapter\Adapter;
 use Throwable;
 
@@ -118,7 +119,7 @@ final class DaftarAset
             [$nama, $berversi ? 1 : 0, $akses, $keterangan === '' ? null : $keterangan, self::sekarang()],
         );
 
-        return (int) $this->db->getDriver()->getLastGeneratedValue();
+        return IdBaru::dari($this->db);
     }
 
     public function ubah(int $id, string $akses, bool $aktif, ?string $versiBawaan, string $keterangan): void
