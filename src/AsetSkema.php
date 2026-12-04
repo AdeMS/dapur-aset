@@ -36,10 +36,18 @@ final class AsetSkema implements SkemaModul
 
     public function tabel(KonteksSkema $k): array
     {
+        // Struktur ditulis gaya MySQL (juga untuk PostgreSQL, lalu diterjemahkan) atau SQLite.
+        return array_map($k->tabelSql(...), $this->tabelDasar($k));
+    }
+
+    /** @return array<string, string> */
+    private function tabelDasar(KonteksSkema $k): array
+    {
         $t      = new NamaTabel($k->awalan);
-        $mysql  = $k->platform === KonteksSkema::MYSQL;
+        $mysql  = $k->platform !== KonteksSkema::SQLITE;
         $id     = $mysql ? 'INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
         $idRef  = $mysql ? 'INT UNSIGNED NOT NULL' : 'INTEGER NOT NULL';
+        $idBoleh = $mysql ? 'INT UNSIGNED NULL' : 'INTEGER NULL';
         $akhir  = $mysql ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci' : '';
         $q      = static fn (string $n): string => $k->kutip($n);
 
@@ -75,7 +83,7 @@ final class AsetSkema implements SkemaModul
             $t->riwayat => "CREATE TABLE {$q($t->riwayat)} (
                 id {$id},
                 aset VARCHAR(101) NOT NULL,
-                pelaku_id {$idRef} NULL,
+                pelaku_id {$idBoleh},
                 pelaku VARCHAR(255) NULL,
                 peristiwa VARCHAR(30) NOT NULL,
                 keterangan VARCHAR(255) NULL,
