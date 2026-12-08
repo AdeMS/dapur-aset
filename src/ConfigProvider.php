@@ -23,7 +23,8 @@ final class ConfigProvider
     {
         return [
             'dapur'        => [
-                'skema' => [AsetSkema::class],
+                'skema'   => [AsetSkema::class],
+                'periksa' => [PemeriksaanAset::class],
             ],
             'dependencies' => [
                 'factories'  => array_fill_keys([
