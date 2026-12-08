@@ -198,6 +198,21 @@ Alamat dari masa sebelum modul aset tetap dilayani sampai Dapur 3.0:
 | `/asset/dapur/css/...`, `/asset/dapur/js/...`, `/asset/dapur/img/...` | `adems/dapur` |
 | `/asset/adems/img/favicon.ico` | `adems/dapur/img/favicon.ico` |
 
+## Pemeriksaan server
+
+Dengan [adems/dapur-database](https://github.com/AdeMS/dapur-database) 1.3 dan Dapur AdeMS 2.15, perintah
+`php dapur periksa` ikut memeriksa Aset:
+
+- folder aset dari dashboard (`data/asset/`) bisa ditulis web server, atau bisa dibuat saat dibutuhkan;
+- ekstensi PHP zip ada (tanpa zip, aset tetap bisa diunggah file satu per satu);
+- folder aset dari pengaturan (`'asset' => ['aset' => ...]`) ada dan bisa dibaca web server;
+- versi yang dipilih di pengaturan website (`'asset' => ['versi' => ...]`) ada dan sudah terbit, dan tidak ada aset
+  aktif yang belum punya versi terbit.
+
+## Memperbarui dari 1.2
+
+Tidak ada perubahan tabel. Butuh `adems/dapur-database` ^1.3 (`composer update "adems/*"`).
+
 ## Memperbarui dari 1.0
 
 Versi 1.1 mengenal aset milik inti Dapur (`adems/dapur`) dan dibutuhkan oleh Dapur 2.12 (inti menolak dapur-asset 1.0
