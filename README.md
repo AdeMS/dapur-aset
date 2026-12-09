@@ -15,7 +15,7 @@ Yang disediakan modul ini:
 - route `/asset/...` yang melayani file aset dengan aturan cache yang tepat;
 - view helper `aset()` agar template tidak perlu menulis nomor versi;
 - tabel aset untuk `php dapur pasang` (adems/dapur-database);
-- perintah `vendor/bin/dapur-asset` untuk melihat aset dari terminal.
+- perintah `vendor/bin/dapur-aset` untuk melihat aset dari terminal.
 
 Halaman pengelolaannya (membuat aset, mengunggah file, menerbitkan versi, memilih versi per website) ada di
 [Dashboard Dapur AdeMS](https://github.com/AdeMS/dapur-dashboard) 2.9 ke atas, menu **Pengaturan > Aset** (khusus admin
@@ -73,7 +73,7 @@ alamatnya ikut berubah begitu filenya berubah.
 1. Tambahkan paket ke `composer.local.json` di folder inti Dapur (atau pasang Dashboard 2.9, yang sudah membawanya):
 
    ```json
-   { "require": { "adems/dapur-asset": "^1.0" } }
+   { "require": { "adems/dapur-aset": "^1.4" } }
    ```
 
    lalu `composer update`.
@@ -140,7 +140,7 @@ Pengaturan dasar ditulis di file konfigurasi (mis. `config/autoload/asset.local.
 dashboard. Contoh lengkap dengan penjelasan ada di `config/asset.local.php.dist`:
 
 ```bash
-cp vendor/adems/dapur-asset/config/asset.local.php.dist config/autoload/asset.local.php
+cp vendor/adems/dapur-aset/config/asset.local.php.dist config/autoload/asset.local.php
 ```
 
 Isinya:
@@ -168,10 +168,10 @@ bisa diunggah tanpa mengubah pengaturan server.
 ## Perintah
 
 ```text
-vendor/bin/dapur-asset daftar
-vendor/bin/dapur-asset info <vendor/aplikasi>
-vendor/bin/dapur-asset terbitkan <vendor/aplikasi> <versi>
-vendor/bin/dapur-asset riwayat [<vendor/aplikasi>] [--jumlah=20]
+vendor/bin/dapur-aset daftar
+vendor/bin/dapur-aset info <vendor/aplikasi>
+vendor/bin/dapur-aset terbitkan <vendor/aplikasi> <versi>
+vendor/bin/dapur-aset riwayat [<vendor/aplikasi>] [--jumlah=20]
 ```
 
 Tambahkan `--website=<domain>` untuk website tertentu (paket multi-website).
@@ -208,6 +208,20 @@ Dengan [adems/dapur-database](https://github.com/AdeMS/dapur-database) 1.3 dan D
 - folder aset dari pengaturan (`'asset' => ['aset' => ...]`) ada dan bisa dibaca web server;
 - versi yang dipilih di pengaturan website (`'asset' => ['versi' => ...]`) ada dan sudah terbit, dan tidak ada aset
   aktif yang belum punya versi terbit.
+
+## Memperbarui dari 1.3
+
+Mulai 1.4 paket ini bernama **`adems/dapur-aset`** (dulu `adems/dapur-asset`; repo GitHub juga pindah ke
+[AdeMS/dapur-aset](https://github.com/AdeMS/dapur-aset)). Paket baru menyatakan `replace` untuk nama lama, jadi modul
+lain yang masih meminta `adems/dapur-asset` tetap terpenuhi. Yang tidak berubah: namespace `AdeMS\Dapur\Asset`,
+nama modul `asset` di `php dapur pasang`, tabel, folder `data/asset/`, kunci pengaturan `'asset'`, dan alamat
+`/asset/...`.
+
+- Bila `composer.local.json` menulis `"adems/dapur-asset"` langsung, ganti menjadi `"adems/dapur-aset": "^1.4"`, lalu
+  `composer update "adems/*"`. Bila paket ini terbawa Dashboard, cukup perbarui Dashboard.
+- Paket kini terpasang di `vendor/adems/dapur-aset/` (folder lama dihapus Composer).
+- Perintah baru `vendor/bin/dapur-aset`; nama lama `vendor/bin/dapur-asset` tetap tersedia sampai 2.0.
+- Tidak ada perubahan tabel.
 
 ## Memperbarui dari 1.2
 
