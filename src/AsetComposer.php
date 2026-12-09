@@ -13,7 +13,7 @@ use Composer\InstalledVersions;
  * - twbs/bootstrap (folder dist) dan twbs/bootstrap-icons (folder font), yang dipasang inti Dapur;
  * - paket lain yang menyatakan foldernya di composer.json:
  *
- *       "extra": { "dapur": { "asset": { "adems/uang": "public" } } }
+ *       "extra": { "dapur": { "aset": { "adems/uang": "aset" } } }
  *
  *   Versinya adalah versi paket yang terpasang.
  * - aset yang dinyatakan composer.json inti Dapur sendiri (paket root), mis. adems/dapur (CSS, JS, gambar layout).
@@ -123,7 +123,7 @@ final class AsetComposer
         }
 
         $isi = is_file($inti . '/composer.json') ? json_decode((string) file_get_contents($inti . '/composer.json'), true) : null;
-        $daftar = is_array($isi) ? ($isi['extra']['dapur']['asset'] ?? null) : null;
+        $daftar = is_array($isi) ? self::daftarExtra($isi) : null;
         if (! is_array($daftar)) {
             return [];
         }
@@ -151,7 +151,26 @@ final class AsetComposer
         return $hasil;
     }
 
-    /** @return array<string, array<mixed>> nama paket => isi extra.dapur.asset */
+    /**
+     * Isi `extra.dapur.aset` sebuah composer.json; kunci lama `extra.dapur.asset` (sebelum 1.5) masih dibaca.
+     *
+     * @param array<mixed> $paket
+     *
+     * @return array<mixed>|null
+     */
+    private static function daftarExtra(array $paket): ?array
+    {
+        $dapur = $paket['extra']['dapur'] ?? null;
+        if (! is_array($dapur)) {
+            return null;
+        }
+        $lama = is_array($dapur['asset'] ?? null) ? $dapur['asset'] : [];
+        $baru = is_array($dapur['aset'] ?? null) ? $dapur['aset'] : [];
+
+        return $lama === [] && $baru === [] ? null : array_replace($lama, $baru);
+    }
+
+    /** @return array<string, array<mixed>> nama paket => isi extra.dapur.aset */
     private function paketDenganAset(): array
     {
         $file = $this->fileInstalled ?? self::cariInstalled();
@@ -163,7 +182,7 @@ final class AsetComposer
         $paket  = is_array($isi) ? ($isi['packages'] ?? $isi) : [];
         $hasil  = [];
         foreach (is_array($paket) ? $paket : [] as $p) {
-            $aset = $p['extra']['dapur']['asset'] ?? null;
+            $aset = is_array($p) ? self::daftarExtra($p) : null;
             if (is_array($p) && is_string($p['name'] ?? null) && is_array($aset)) {
                 $hasil[$p['name']] = $aset;
             }
