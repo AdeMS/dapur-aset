@@ -88,7 +88,7 @@ final class Katalog
                 $baris = $this->daftar->semua();
                 $versi = $this->daftar->semuaVersi();
             } catch (Throwable $e) {
-                error_log('dapur-asset: daftar aset tidak bisa dibaca: ' . $e->getMessage());
+                error_log('dapur-aset: daftar aset tidak bisa dibaca: ' . $e->getMessage());
             }
         }
 
@@ -222,7 +222,7 @@ final class Katalog
         try {
             return $this->pilihan = $this->daftar?->tersedia() ? $this->daftar->pilihanWebsite($this->lingkup) : [];
         } catch (Throwable $e) {
-            error_log('dapur-asset: pilihan versi website tidak bisa dibaca: ' . $e->getMessage());
+            error_log('dapur-aset: pilihan versi website tidak bisa dibaca: ' . $e->getMessage());
 
             return $this->pilihan = [];
         }
