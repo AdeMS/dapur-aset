@@ -18,7 +18,7 @@ final class PenyimpananTest extends TestCase
     protected function setUp(): void
     {
         $this->b    = new Bantu();
-        $this->akar = $this->b->folder . '/data/asset/adems/uang';
+        $this->akar = $this->b->folder . '/data/aset/adems/uang';
         $this->s    = new Penyimpanan($this->akar, 1024 * 1024, 10);
         $this->s->siapkan();
     }
@@ -76,8 +76,8 @@ final class PenyimpananTest extends TestCase
 
     public function testFileUntukDilayaniTidakKeluarFolder(): void
     {
-        $this->b->file('data/asset/rahasia.css', 'rahasia');
-        symlink($this->b->folder . '/data/asset', $this->akar . '/tautan');
+        $this->b->file('data/aset/rahasia.css', 'rahasia');
+        symlink($this->b->folder . '/data/aset', $this->akar . '/tautan');
         self::assertNull($this->s->fileUntukDilayani('tautan/rahasia.css'));
         self::assertNull($this->s->fileUntukDilayani('../rahasia.css'));
         self::assertNull($this->s->fileUntukDilayani(''));
