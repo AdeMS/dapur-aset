@@ -26,7 +26,7 @@ final class AsetSkema implements SkemaModul
 
     public function paket(): string
     {
-        return 'adems/dapur-asset';
+        return 'adems/dapur-aset';
     }
 
     public function butuh(): array
