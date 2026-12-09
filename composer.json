@@ -1,5 +1,5 @@
 {
-    "name": "adems/dapur-asset",
+    "name": "adems/dapur-aset",
     "description": "Modul aset untuk Dapur AdeMS: melayani dan mengelola file CSS, JavaScript, gambar, font, dan dokumen per vendor/aplikasi dan per versi",
     "type": "library",
     "license": "BSD-3-Clause",
@@ -31,6 +31,9 @@
         "psr/container": "^1.1 || ^2.0",
         "psr/http-server-handler": "^1.0"
     },
+    "replace": {
+        "adems/dapur-asset": "self.version"
+    },
     "suggest": {
         "ext-zip": "Untuk mengunggah aset dalam bentuk file ZIP (dibongkar di server)"
     },
@@ -48,6 +51,7 @@
         }
     },
     "bin": [
+        "bin/dapur-aset",
         "bin/dapur-asset"
     ],
     "scripts": {
