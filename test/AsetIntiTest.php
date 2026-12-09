@@ -71,8 +71,8 @@ final class AsetIntiTest extends TestCase
     public function testHelperMemberiWaktuUbahDanHandlerMenyimpanLama(): void
     {
         $helper = new AsetHelper(fn (): Katalog => $this->katalog());
-        $alamat = $helper('adems/dapur', 'css/style.css', '/asset/dapur/css/style.css');
-        self::assertMatchesRegularExpression('#^/asset/adems/dapur/css/style\.css\?v=[0-9a-f]+$#', $alamat);
+        $alamat = $helper('adems/dapur', 'css/style.css', '/aset/dapur/css/style.css');
+        self::assertMatchesRegularExpression('#^/aset/adems/dapur/css/style\.css\?v=[0-9a-f]+$#', $alamat);
 
         parse_str((string) parse_url($alamat, PHP_URL_QUERY), $q);
         $r = $this->minta('adems/dapur/css/style.css', $q);
@@ -101,7 +101,7 @@ final class AsetIntiTest extends TestCase
     /** @param array<string, string> $query */
     private function minta(string $jalur, array $query = []): ResponseInterface
     {
-        $request = (new ServerRequest([], [], '/asset/' . $jalur, 'GET'))->withAttribute('jalur', $jalur)->withQueryParams($query);
+        $request = (new ServerRequest([], [], '/aset/' . $jalur, 'GET'))->withAttribute('jalur', $jalur)->withQueryParams($query);
 
         return (new AsetHandler($this->katalog()))->handle($request);
     }
