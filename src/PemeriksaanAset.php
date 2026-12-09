@@ -34,11 +34,11 @@ final class PemeriksaanAset implements Pemeriksaan
             ? Hasil::ok(self::BAGIAN, 'ekstensi zip ada (unggah aset dalam ZIP bisa dipakai)')
             : Hasil::peringatan(self::BAGIAN, 'Ekstensi PHP zip tidak ada; aset tidak bisa diunggah dalam bentuk ZIP (file satu per satu tetap bisa).', 'pasang ekstensi zip untuk PHP web server');
 
-        // Aset dari pengaturan ('asset' => ['aset' => ...]): folder harus ada dan bisa dibaca web server.
+        // Aset dari pengaturan ('aset' => ['aset' => ...]): folder harus ada dan bisa dibaca web server.
         foreach ($atur->asetTerkunci as $nama => $isi) {
             $folder = $isi['folder'];
             if (! is_dir($folder)) {
-                yield Hasil::gagal(self::BAGIAN, "Folder aset {$nama} tidak ada: {$k->pendek($folder)}", "periksa 'asset' => ['aset' => ['{$nama}' => ['folder' => ...]]]");
+                yield Hasil::gagal(self::BAGIAN, "Folder aset {$nama} tidak ada: {$k->pendek($folder)}", "periksa 'aset' => ['aset' => ['{$nama}' => ['folder' => ...]]]");
             } elseif ($k->grupWeb !== null && ! IzinBerkas::folderDibacaGrup($folder, $k->grupWeb)) {
                 $f = $k->pendek($folder);
                 yield Hasil::gagal(self::BAGIAN, "Folder aset {$nama} tidak bisa dibaca web server ({$f}, izin " . IzinBerkas::teks($folder) . ').', "chgrp -R {$k->namaGrupWeb} {$f} && chmod -R g+rX {$f}");
@@ -56,20 +56,20 @@ final class PemeriksaanAset implements Pemeriksaan
             return;
         }
 
-        // Versi pilihan di pengaturan website ('asset' => ['versi' => ...]) yang tidak ada atau belum terbit.
+        // Versi pilihan di pengaturan website ('aset' => ['versi' => ...]) yang tidak ada atau belum terbit.
         $salah = 0;
         foreach ($atur->versiWebsite as $nama => $versi) {
             $aset = $semua[$nama] ?? null;
             if ($aset === null) {
                 $salah++;
-                yield Hasil::peringatan(self::BAGIAN, "Pengaturan versi menyebut aset {$nama}, tetapi aset itu tidak ada.", "periksa 'asset' => ['versi' => ['{$nama}' => ...]]");
+                yield Hasil::peringatan(self::BAGIAN, "Pengaturan versi menyebut aset {$nama}, tetapi aset itu tidak ada.", "periksa 'aset' => ['versi' => ['{$nama}' => ...]]");
             } elseif ($aset->berversi && ! $aset->adaVersiTerbit($versi)) {
                 $salah++;
                 $pakai = $c->get(Katalog::class)->versiUntuk($aset);
                 yield Hasil::peringatan(
                     self::BAGIAN,
                     "Versi {$versi} aset {$nama} di pengaturan belum terbit; yang dipakai " . ($pakai ?? 'tidak ada') . '.',
-                    "terbitkan versi itu di dashboard (halaman Aset) atau ubah 'asset' => ['versi' => ['{$nama}' => ...]]",
+                    "terbitkan versi itu di dashboard (halaman Aset) atau ubah 'aset' => ['versi' => ['{$nama}' => ...]]",
                 );
             }
         }
