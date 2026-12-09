@@ -16,7 +16,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * Melayani `/asset/<vendor>/<aplikasi>/[<versi>/]<file>`.
+ * Melayani `/aset/<vendor>/<aplikasi>/[<versi>/]<file>` (alamat lama `/asset/...` tetap dilayani).
  *
  * - Alamat dengan versi: isinya tidak pernah berubah (versi terbit dikunci), jadi browser boleh menyimpannya setahun.
  * - Alamat tanpa versi: versi pilihan website (atau versi bawaan, atau terbaru); disimpan browser 5 menit saja.
