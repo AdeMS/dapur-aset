@@ -16,7 +16,7 @@ final class UnggahanTest extends TestCase
     protected function setUp(): void
     {
         $this->b = new Bantu();
-        $this->u = new Unggahan($this->b->folder . '/data/cache/asset-unggah', 100);
+        $this->u = new Unggahan($this->b->folder . '/data/cache/aset-unggah', 100);
     }
 
     protected function tearDown(): void
@@ -36,7 +36,7 @@ final class UnggahanTest extends TestCase
         self::assertSame(['aset' => 'adems/uang'], $hasil['data']);
 
         $this->u->buang($kode);
-        self::assertDirectoryDoesNotExist($this->b->folder . '/data/cache/asset-unggah/' . $kode);
+        self::assertDirectoryDoesNotExist($this->b->folder . '/data/cache/aset-unggah/' . $kode);
     }
 
     public function testDitolak(): void
