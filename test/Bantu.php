@@ -30,7 +30,7 @@ final class Bantu
     public function __construct()
     {
         $this->folder = sys_get_temp_dir() . '/dapur-aset-uji-' . bin2hex(random_bytes(6));
-        mkdir($this->folder . '/data/asset', 0777, true);
+        mkdir($this->folder . '/data/aset', 0777, true);
 
         $this->db = new Adapter(['driver' => 'Pdo_Sqlite', 'database' => ':memory:']);
         $k        = new KonteksSkema($this->db, 'uji_');
