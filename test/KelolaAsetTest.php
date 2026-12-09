@@ -29,7 +29,7 @@ final class KelolaAsetTest extends TestCase
         $aset = $k->tambah('Adems/Uang', true, 'publik', 'Gaya Uang AdeMS');
         self::assertSame('adems/uang', $aset->nama);
         self::assertSame(Aset::SUMBER_DATABASE, $aset->sumber);
-        self::assertDirectoryExists($this->b->folder . '/data/asset/adems/uang');
+        self::assertDirectoryExists($this->b->folder . '/data/aset/adems/uang');
 
         $k->tambahVersi('adems/uang', '1.0.0');
         try {
@@ -85,7 +85,7 @@ final class KelolaAsetTest extends TestCase
         }
 
         $k->hapusVersi('adems/uang', '3.0.0');
-        self::assertDirectoryDoesNotExist($this->b->folder . '/data/asset/adems/uang/3.0.0');
+        self::assertDirectoryDoesNotExist($this->b->folder . '/data/aset/adems/uang/3.0.0');
 
         $this->expectException(GagalAset::class);
         $k->hapusVersi('adems/uang', '2.0.0');
@@ -151,7 +151,7 @@ final class KelolaAsetTest extends TestCase
 
             $k->hapus('adems/foto');
             self::assertNull($this->b->katalog()->cari('adems/foto'));
-            self::assertDirectoryDoesNotExist($this->b->folder . '/data/asset/adems/foto');
+            self::assertDirectoryDoesNotExist($this->b->folder . '/data/aset/adems/foto');
         }
     }
 
@@ -180,6 +180,6 @@ final class KelolaAsetTest extends TestCase
 
         $aset = $k->tambahVersi('adems/uang', '1.0.1', '1.0.0');
         self::assertFalse($aset->versi['1.0.1']->terbit);
-        self::assertFileExists($this->b->folder . '/data/asset/adems/uang/1.0.1/css/a.css');
+        self::assertFileExists($this->b->folder . '/data/aset/adems/uang/1.0.1/css/a.css');
     }
 }
