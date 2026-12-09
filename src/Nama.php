@@ -10,7 +10,7 @@ use InvalidArgumentException;
  * Aturan nama aset, versi, dan jalur file di dalam aset.
  *
  * Nama aset berbentuk `<vendor>/<aplikasi>`, misalnya `twbs/bootstrap` atau `adems/uang`, sehingga alamat publiknya
- * `/asset/<vendor>/<aplikasi>/[<versi>/]<file>`.
+ * `/aset/<vendor>/<aplikasi>/[<versi>/]<file>`.
  */
 final class Nama
 {
