@@ -1,0 +1,10 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Perintah modul aset Dapur AdeMS: vendor/bin/dapur-aset daftar | info | terbitkan | riwayat.
+ */
+
+declare(strict_types=1);
+
+require __DIR__ . '/perintah.php';
