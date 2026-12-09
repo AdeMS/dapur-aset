@@ -61,10 +61,10 @@ final class PemeriksaanAsetTest extends TestCase
 
     public function testFolderZipDanVersi(): void
     {
-        chmod($this->b->folder . '/data/asset', 02770);
+        chmod($this->b->folder . '/data/aset', 02770);
         $hasil = $this->periksa();
         self::assertSame(Hasil::OK, $hasil[array_key_first($hasil)], 'folder aset bisa ditulis');
-        self::assertStringStartsWith('data/asset/ (aset dari dashboard)', array_key_first($hasil));
+        self::assertStringStartsWith('data/aset/ (aset dari dashboard)', array_key_first($hasil));
         self::assertContains(class_exists(\ZipArchive::class) ? Hasil::OK : Hasil::PERINGATAN, $hasil);
         self::assertSame(Hasil::OK, $hasil['0 aset terdaftar, semua versi yang dipakai sudah terbit']);
 
@@ -79,7 +79,7 @@ final class PemeriksaanAsetTest extends TestCase
         self::assertSame(Hasil::GAGAL, $hasil['Folder aset adems/tetap tidak ada: tidak-ada']);
         self::assertSame(Hasil::PERINGATAN, $hasil['1 aset aktif belum punya versi terbit (adems/uji); alamatnya menjawab 404.']);
 
-        $this->b->file('data/asset/adems/uji/1.0.0/gaya.css', 'body{}');
+        $this->b->file('data/aset/adems/uji/1.0.0/gaya.css', 'body{}');
         $kelola->terbitkan('adems/uji', '1.0.0');
         $this->b->config = ['versi' => ['adems/uji' => '1.0.0']];
         self::assertSame(Hasil::OK, $this->periksa()['1 aset terdaftar, semua versi yang dipakai sudah terbit']);
