@@ -9,10 +9,10 @@ use Throwable;
 /**
  * Perintah terminal modul aset:
  *
- *   vendor/bin/dapur-asset daftar
- *   vendor/bin/dapur-asset info <vendor/aplikasi>
- *   vendor/bin/dapur-asset terbitkan <vendor/aplikasi> <versi>
- *   vendor/bin/dapur-asset riwayat [<vendor/aplikasi>] [--jumlah=20]
+ *   vendor/bin/dapur-aset daftar
+ *   vendor/bin/dapur-aset info <vendor/aplikasi>
+ *   vendor/bin/dapur-aset terbitkan <vendor/aplikasi> <versi>
+ *   vendor/bin/dapur-aset riwayat [<vendor/aplikasi>] [--jumlah=20]
  */
 final class Perintah
 {
@@ -153,10 +153,10 @@ final class Perintah
         echo <<<TEKS
             Perintah modul aset Dapur AdeMS:
 
-              vendor/bin/dapur-asset daftar
-              vendor/bin/dapur-asset info <vendor/aplikasi>
-              vendor/bin/dapur-asset terbitkan <vendor/aplikasi> <versi>
-              vendor/bin/dapur-asset riwayat [<vendor/aplikasi>] [--jumlah=20]
+              vendor/bin/dapur-aset daftar
+              vendor/bin/dapur-aset info <vendor/aplikasi>
+              vendor/bin/dapur-aset terbitkan <vendor/aplikasi> <versi>
+              vendor/bin/dapur-aset riwayat [<vendor/aplikasi>] [--jumlah=20]
 
             Tambahkan --website=<domain> untuk website tertentu (paket multi-website).
 
