@@ -16,7 +16,7 @@ final class PabrikLayanan
     public function __invoke(ContainerInterface $c, string $nama): object
     {
         return match ($nama) {
-            Pengaturan::class => new Pengaturan(self::config($c)['asset'] ?? []),
+            Pengaturan::class => Pengaturan::dariConfig(self::config($c)),
             NamaTabel::class  => new NamaTabel(PabrikPemasang::awalan(self::config($c))),
             DaftarAset::class => new DaftarAset(self::db($c), $c->get(NamaTabel::class)),
             Katalog::class    => self::katalog($c),
