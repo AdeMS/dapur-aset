@@ -6,7 +6,7 @@
          failOnWarning="true"
          failOnRisky="true">
     <testsuites>
-        <testsuite name="dapur-asset">
+        <testsuite name="dapur-aset">
             <directory>test</directory>
         </testsuite>
     </testsuites>
