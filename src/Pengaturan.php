@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace AdeMS\Dapur\Asset;
 
 /**
- * Pengaturan dasar aset dari file konfigurasi, `'asset' => [...]`. Bagian ini tidak bisa diubah dari dashboard.
+ * Pengaturan dasar aset dari file konfigurasi, `'aset' => [...]` (kunci lama `'asset'` masih dibaca). Bagian ini tidak bisa diubah dari dashboard.
  *
- *     'asset' => [
- *         // Folder penyimpanan aset yang dikelola dari dashboard. Bawaan: <inti>/data/asset.
- *         'folder' => '/path/ke/data/asset',
+ *     'aset' => [
+ *         // Folder penyimpanan aset yang dikelola dari dashboard. Bawaan: <inti>/data/aset.
+ *         'folder' => '/path/ke/data/aset',
  *         // Aset terkunci: hanya diatur di file ini, tampil di dashboard tanpa bisa diubah.
  *         'aset' => [
  *             'adems/logo' => ['folder' => '/path/ke/logo', 'akses' => 'publik', 'berversi' => false],
@@ -40,13 +40,29 @@ final class Pengaturan
     /** @var array<string, string> nama aset => versi */
     public readonly array $versiWebsite;
 
-    /** @param array<string, mixed> $config isi $config['asset'] */
+    /**
+     * Pengaturan dari konfigurasi lengkap: kunci 'aset', dengan kunci lama 'asset' (sebelum 1.5) sebagai dasar.
+     *
+     * @param array<string, mixed> $config
+     */
+    public static function dariConfig(array $config, ?string $folderInti = null): self
+    {
+        $lama = is_array($config['asset'] ?? null) ? $config['asset'] : [];
+        $baru = is_array($config['aset'] ?? null) ? $config['aset'] : [];
+
+        return new self(array_replace_recursive($lama, $baru), $folderInti);
+    }
+
+    /** @param array<string, mixed> $config isi $config['aset'] (lihat dariConfig()) */
     public function __construct(array $config = [], ?string $folderInti = null)
     {
         $inti = $folderInti ?? Lingkup::folderInti();
 
-        $this->folder          = rtrim(is_string($config['folder'] ?? null) && $config['folder'] !== '' ? $config['folder'] : $inti . '/data/asset', '/');
-        $this->folderSementara = rtrim(is_string($config['folder_sementara'] ?? null) && $config['folder_sementara'] !== '' ? $config['folder_sementara'] : $inti . '/data/cache/asset-unggah', '/');
+        // Bawaan data/aset. Instalasi sebelum 1.5 menyimpan di data/asset: folder itu tetap dipakai selama data/aset
+        // belum ada, jadi pembaruan tidak memutus aset yang sudah diunggah.
+        $bawaan                = ! is_dir($inti . '/data/aset') && is_dir($inti . '/data/asset') ? $inti . '/data/asset' : $inti . '/data/aset';
+        $this->folder          = rtrim(is_string($config['folder'] ?? null) && $config['folder'] !== '' ? $config['folder'] : $bawaan, '/');
+        $this->folderSementara = rtrim(is_string($config['folder_sementara'] ?? null) && $config['folder_sementara'] !== '' ? $config['folder_sementara'] : $inti . '/data/cache/aset-unggah', '/');
         $this->unggahMaks      = max(1, (int) ($config['unggah_maks_mb'] ?? self::UNGGAH_MAKS_MB)) * 1024 * 1024;
 
         $terkunci = [];
