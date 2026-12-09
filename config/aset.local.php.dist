@@ -5,7 +5,7 @@
  *
  * Salin ke folder inti Dapur (atau ke config/autoload website tertentu):
  *
- *     cp vendor/adems/dapur-aset/config/asset.local.php.dist config/autoload/asset.local.php
+ *     cp vendor/adems/dapur-aset/config/aset.local.php.dist config/autoload/aset.local.php
  *
  * File *.local.php diabaikan Git. Semua kunci boleh dihapus: tanpa file ini modul memakai nilai bawaan.
  * Pengaturan di file ini tidak bisa diubah dari dashboard.
@@ -15,10 +15,10 @@
 declare(strict_types=1);
 
 return [
-    'asset' => [
+    'aset' => [
         // Folder aset yang dikelola dari dashboard (<folder>/<vendor>/<aplikasi>/<versi>/...).
-        // Harus bisa ditulis web server. Bawaan: <inti>/data/asset
-        // 'folder' => '/path/ke/data/asset',
+        // Harus bisa ditulis web server. Bawaan: <inti>/data/aset
+        // 'folder' => '/path/ke/data/aset',
 
         // Batas ukuran satu unggahan dalam MB, dihitung sesudah ZIP dibongkar (unggahan dikirim bertahap per 1 MB).
         // 'unggah_maks_mb' => 100,
