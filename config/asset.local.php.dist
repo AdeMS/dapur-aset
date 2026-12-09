@@ -5,7 +5,7 @@
  *
  * Salin ke folder inti Dapur (atau ke config/autoload website tertentu):
  *
- *     cp vendor/adems/dapur-asset/config/asset.local.php.dist config/autoload/asset.local.php
+ *     cp vendor/adems/dapur-aset/config/asset.local.php.dist config/autoload/asset.local.php
  *
  * File *.local.php diabaikan Git. Semua kunci boleh dihapus: tanpa file ini modul memakai nilai bawaan.
  * Pengaturan di file ini tidak bisa diubah dari dashboard.
