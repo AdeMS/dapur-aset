@@ -10,11 +10,11 @@ use Laminas\HttpHandlerRunner\Emitter\EmitterInterface;
 use Mezzio\Application;
 
 /**
- * Modul aset: route `/asset/<vendor>/<aplikasi>/[<versi>/]<file>`, view helper `aset()`, dan tabel aset untuk
+ * Modul aset: route `/aset/<vendor>/<aplikasi>/[<versi>/]<file>`, view helper `aset()`, dan tabel aset untuk
  * `php dapur pasang`.
  *
  * Cantumkan di config/modul.local.php inti agar berlaku untuk inti dan semua website. Pengaturannya
- * (`'asset' => [...]`, lihat kelas Pengaturan) sengaja tidak diberi nilai di sini.
+ * (`'aset' => [...]`, lihat kelas Pengaturan) sengaja tidak diberi nilai di sini.
  */
 final class ConfigProvider
 {
