@@ -8,9 +8,9 @@ namespace AdeMS\Dapur\Asset;
  * Satu aset, misalnya twbs/bootstrap.
  *
  * Sumber aset:
- * - composer: paket Composer (Bootstrap, Bootstrap Icons, atau modul yang menyatakan `extra.dapur.asset`), terkunci;
- * - file: ditulis di file konfigurasi `'asset' => ['aset' => [...]]`, terkunci;
- * - database: dibuat dari dashboard, filenya di folder aset (bawaan data/asset/<vendor>/<aplikasi>/).
+ * - composer: paket Composer (Bootstrap, Bootstrap Icons, atau modul yang menyatakan `extra.dapur.aset`), terkunci;
+ * - file: ditulis di file konfigurasi `'aset' => ['aset' => [...]]`, terkunci;
+ * - database: dibuat dari dashboard, filenya di folder aset (bawaan data/aset/<vendor>/<aplikasi>/).
  *
  * Aset Composer juga boleh punya catatan di database, untuk versi tambahan yang diunggah dan versi bawaannya.
  */
