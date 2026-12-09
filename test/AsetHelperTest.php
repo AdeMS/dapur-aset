@@ -40,14 +40,14 @@ final class AsetHelperTest extends TestCase
 
         $k->terbitkan('adems/uang', '1.0.0');
         $helper = new AsetHelper(fn () => $this->b->katalog());
-        self::assertSame('/asset/adems/uang/1.0.0/css/uang.css', $helper('adems/uang', 'css/uang.css'));
+        self::assertSame('/aset/adems/uang/1.0.0/css/uang.css', $helper('adems/uang', 'css/uang.css'));
         self::assertSame('1.0.0', $helper->versi('adems/uang'));
-        self::assertSame('/asset/tidak/ada/x.css', $helper('tidak/ada', 'x.css'));
+        self::assertSame('/aset/tidak/ada/x.css', $helper('tidak/ada', 'x.css'));
 
         $k->tambah('adems/logo', false, 'publik');
         $k->simpanUnggahan('adems/logo', null, '', 'logo kecil.png', $this->b->file('tmp/l', 'png'), false);
         $helper = new AsetHelper(fn () => $this->b->katalog());
-        self::assertMatchesRegularExpression('#^/asset/adems/logo/logo%20kecil\.png\?v=[0-9a-f]+$#', $helper('adems/logo', 'logo kecil.png'));
+        self::assertMatchesRegularExpression('#^/aset/adems/logo/logo%20kecil\.png\?v=[0-9a-f]+$#', $helper('adems/logo', 'logo kecil.png'));
     }
 
     public function testVersiComposerLewatPhp(): void
@@ -57,7 +57,7 @@ final class AsetHelperTest extends TestCase
         $this->b->composer = ['twbs/bootstrap' => ['paket' => 'twbs/bootstrap', 'folder' => $this->b->folder . '/vendor/twbs/bootstrap/dist', 'versi' => '5.3.8']];
 
         $helper = new AsetHelper(fn () => $this->b->katalog());
-        self::assertSame('/asset/twbs/bootstrap/5.3.8/css/bootstrap.min.css', $helper('twbs/bootstrap', 'css/bootstrap.min.css', '/asset/bootstrap/css/bootstrap.min.css'));
+        self::assertSame('/aset/twbs/bootstrap/5.3.8/css/bootstrap.min.css', $helper('twbs/bootstrap', 'css/bootstrap.min.css', '/aset/bootstrap/css/bootstrap.min.css'));
 
         $k = $this->b->kelola();
         $k->tambahVersi('twbs/bootstrap', '5.4.0');
@@ -66,13 +66,13 @@ final class AsetHelperTest extends TestCase
         $k->pilihVersi('twbs/bootstrap', 'toko.contoh.test', '5.4.0');
 
         $helper = new AsetHelper(fn () => $this->b->katalog('toko.contoh.test'));
-        self::assertSame('/asset/twbs/bootstrap/5.4.0/css/bootstrap.min.css', $helper('twbs/bootstrap', 'css/bootstrap.min.css', '/asset/bootstrap/css/bootstrap.min.css'));
+        self::assertSame('/aset/twbs/bootstrap/5.4.0/css/bootstrap.min.css', $helper('twbs/bootstrap', 'css/bootstrap.min.css', '/aset/bootstrap/css/bootstrap.min.css'));
     }
 
     public function testExtraComposer(): void
     {
         $file = $this->b->file('vendor/composer/installed.json', json_encode(['packages' => [
-            ['name' => 'phpunit/phpunit', 'extra' => ['dapur' => ['asset' => ['adems/uji' => 'src']]]],
+            ['name' => 'phpunit/phpunit', 'extra' => ['dapur' => ['aset' => ['adems/uji' => 'src']]]],
             ['name' => 'tidak/terpasang', 'extra' => ['dapur' => ['asset' => ['adems/x' => 'public']]]],
         ]]));
 
