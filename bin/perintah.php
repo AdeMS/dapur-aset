@@ -12,7 +12,9 @@
 
 declare(strict_types=1);
 
+use AdeMS\Dapur\Asset\AsetComposer;
 use AdeMS\Dapur\Asset\DaftarAset;
+use AdeMS\Dapur\Asset\Katalog;
 use AdeMS\Dapur\Asset\KelolaAset;
 use AdeMS\Dapur\Asset\Lingkup;
 use AdeMS\Dapur\Asset\PabrikLayanan;
@@ -26,8 +28,16 @@ try {
     chdir(Lingkup::folderInti());
 
     $container = require 'config/container.php';
-    $katalog   = PabrikLayanan::katalog($container);
-    $daftar    = $container->has(Adapter::class) && $container->has(DaftarAset::class) ? $container->get(DaftarAset::class) : null;
+    try {
+        $katalog = PabrikLayanan::katalog($container);
+        $daftar  = $container->has(Adapter::class) && $container->has(DaftarAset::class) ? $container->get(DaftarAset::class) : null;
+    } catch (Throwable $e) {
+        // Database belum diatur atau tidak terjangkau: aset bawaan (paket Composer, file konfigurasi) tetap bisa
+        // ditampilkan; yang tidak tampil hanya aset dan versi buatan dashboard.
+        fwrite(STDERR, 'Catatan: database tidak bisa dipakai, jadi aset dan versi dari dashboard tidak ditampilkan.' . PHP_EOL . PHP_EOL);
+        $katalog = new Katalog($container->get(Pengaturan::class), new AsetComposer(), null, Lingkup::sekarang());
+        $daftar  = null;
+    }
     $kelola    = $daftar !== null && $daftar->tersedia()
         ? new KelolaAset($katalog, $daftar, $container->get(Pengaturan::class), null, Perintah::pelakuTerminal())
         : null;
