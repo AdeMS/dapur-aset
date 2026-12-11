@@ -236,6 +236,10 @@ Dengan [adems/dapur-database](https://github.com/AdeMS/dapur-database) 1.3 dan D
 
 - folder aset dari dashboard (`data/aset/`) bisa ditulis web server, atau bisa dibuat saat dibutuhkan;
 - ekstensi PHP zip ada (tanpa zip, aset tetap bisa diunggah file satu per satu);
+- tidak ada folder (atau symlink) `public/aset` yang menutupi alamat `/aset`. Web server menyajikan folder di folder
+  publik secara langsung, jadi folder bernama `aset` di sana membuat halaman beralamat `/aset` (halaman Aset di
+  dashboard, daftar aset milik modul) dijawab 301 lalu 403. Yang diperiksa `public/` milik website bila website itu
+  berfolder sendiri, selain itu `public/` inti. Sarannya menyebut cara membuangnya;
 - folder aset dari pengaturan (`'aset' => ['aset' => ...]`) ada dan bisa dibaca web server;
 - versi yang dipilih di pengaturan website (`'aset' => ['versi' => ...]`) ada dan sudah terbit, dan tidak ada aset
   aktif yang belum punya versi terbit.
