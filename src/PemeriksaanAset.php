@@ -13,8 +13,8 @@ use Throwable;
 
 /**
  * Pemeriksaan Aset untuk `php dapur periksa` (adems/dapur-database 1.3): folder aset unggahan bisa ditulis web server,
- * ekstensi zip untuk unggah ZIP, folder aset dari pengaturan bisa dibaca web server, dan versi yang dipilih di
- * pengaturan website memang sudah terbit. Hanya membaca.
+ * ekstensi zip untuk unggah ZIP, tidak ada folder "aset" di folder publik yang menutupi alamat /aset, folder aset dari
+ * pengaturan bisa dibaca web server, dan versi yang dipilih di pengaturan website memang sudah terbit. Hanya membaca.
  */
 final class PemeriksaanAset implements Pemeriksaan
 {
@@ -33,6 +33,8 @@ final class PemeriksaanAset implements Pemeriksaan
         yield class_exists(\ZipArchive::class)
             ? Hasil::ok(self::BAGIAN, 'ekstensi zip ada (unggah aset dalam ZIP bisa dipakai)')
             : Hasil::peringatan(self::BAGIAN, 'Ekstensi PHP zip tidak ada; aset tidak bisa diunggah dalam bentuk ZIP (file satu per satu tetap bisa).', 'pasang ekstensi zip untuk PHP web server');
+
+        yield $this->folderPublik($k);
 
         // Aset dari pengaturan ('aset' => ['aset' => ...]): folder harus ada dan bisa dibaca web server.
         foreach ($atur->asetTerkunci as $nama => $isi) {
@@ -84,5 +86,47 @@ final class PemeriksaanAset implements Pemeriksaan
         } elseif ($salah === 0) {
             yield Hasil::ok(self::BAGIAN, count($semua) . ' aset terdaftar, semua versi yang dipakai sudah terbit');
         }
+    }
+
+    /**
+     * Web server menyajikan folder yang ada di folder publik secara langsung. Folder (atau symlink) bernama "aset" di
+     * sana menutupi halaman beralamat /aset (halaman Aset di dashboard, daftar aset milik modul): alamat itu dijawab
+     * 301 lalu 403 dan tidak pernah sampai ke Dapur. Dengan modul aset, berkas /aset/... dilayani lewat PHP, jadi
+     * folder itu tidak diperlukan.
+     *
+     * Folder publik yang diperiksa: milik website bila website itu punya folder sendiri (mode folder domain), selain
+     * itu public/ milik inti (inti sendiri dan website yang menumpang di sana).
+     */
+    private function folderPublik(KonteksPeriksa $k): Hasil
+    {
+        $inti   = rtrim($k->folderInti, '/');
+        $publik = $inti . '/public';
+        if ($k->website !== null) {
+            foreach ($k->folderConfig as $folder) {
+                if (basename($folder) === 'config' && ! str_starts_with($folder . '/', $inti . '/')) {
+                    $publik = dirname($folder) . '/public';
+                }
+            }
+        }
+
+        $aset = $publik . '/aset';
+        if (! is_dir($aset) && ! is_link($aset)) {
+            return Hasil::ok(self::BAGIAN, 'tidak ada folder ' . $k->pendek($aset) . ' yang menutupi alamat /aset');
+        }
+
+        $f     = $k->pendek($aset);
+        $isi   = is_link($aset) ? [] : array_values(array_diff(scandir($aset) ?: [], ['.', '..', '.gitkeep']));
+        $saran = match (true) {
+            is_link($aset)                   => "rm {$f}   (symlink itu tidak diperlukan lagi)",
+            $publik !== $inti . '/public'    => $isi === [] ? "rm -r {$f}" : "pindahkan isi {$f} (mis. menjadi aset lewat halaman Aset), lalu hapus foldernya",
+            $isi === []                      => 'composer setup-bootstrap   (folder kosong itu dihapus)',
+            default                          => 'bila isinya salinan Bootstrap dan file inti: php dapur modul aktifkan aset, lalu composer setup-bootstrap; berkas lain dipindahkan dulu',
+        };
+
+        return Hasil::peringatan(
+            self::BAGIAN,
+            "Folder {$f} ada. Web server menyajikannya untuk alamat /aset, sehingga halaman beralamat /aset (mis. halaman Aset di dashboard) tidak bisa dibuka (301 lalu 403).",
+            $saran,
+        );
     }
 }
