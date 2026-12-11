@@ -70,6 +70,24 @@ final class Aset
         return ($this->versi[$versi] ?? null)?->terbit === true;
     }
 
+    /**
+     * Folder tempat berkas bawaan aset ini berada, untuk ditampilkan agar mudah dicari: folder di paket Composer
+     * (mis. vendor/adems/kabel/aset) untuk aset bawaan modul, folder di file konfigurasi, atau folder unggahan untuk
+     * aset dari dashboard. Berbeda dari $folder, yang untuk aset Composer berversi adalah folder versi unggahannya.
+     */
+    public function folderAsal(): string
+    {
+        if ($this->sumber === self::SUMBER_COMPOSER && $this->berversi) {
+            foreach ($this->versi as $v) {
+                if ($v->sumber === self::SUMBER_COMPOSER) {
+                    return $v->folder;
+                }
+            }
+        }
+
+        return $this->folder;
+    }
+
     /** Folder isi aset: folder versi untuk aset berversi, atau folder aset untuk aset tanpa versi. */
     public function folderIsi(?string $versi): ?string
     {
