@@ -58,15 +58,17 @@ final class Perintah
             return 0;
         }
 
-        printf('%-32s %-10s %-7s %-8s %s%s', 'Aset', 'Sumber', 'Akses', 'Status', 'Versi dipakai', PHP_EOL);
+        // Kolom terakhir: folder tempat berkas bawaan aset itu berada, supaya gambar, CSS, dan JS mudah dicari.
+        printf('%-28s %-10s %-7s %-8s %-18s %s%s', 'Aset', 'Sumber', 'Akses', 'Status', 'Versi dipakai', 'Folder', PHP_EOL);
         foreach ($semua as $aset) {
             printf(
-                '%-32s %-10s %-7s %-8s %s%s',
+                '%-28s %-10s %-7s %-8s %-18s %s%s',
                 $aset->nama,
                 $aset->sumber,
                 $aset->akses,
                 $aset->aktif ? 'aktif' : 'nonaktif',
-                $aset->berversi ? ($this->katalog->versiUntuk($aset) ?? '(belum ada versi terbit)') : '(tanpa versi)',
+                $aset->berversi ? ($this->katalog->versiUntuk($aset) ?? '(belum terbit)') : '(tanpa versi)',
+                Lingkup::jalurTampil($aset->folderAsal()),
                 PHP_EOL,
             );
         }
@@ -86,7 +88,12 @@ final class Perintah
         printf('Sumber      : %s%s', KelolaAset::sumberTeks($aset), PHP_EOL);
         printf('Akses       : %s%s', $aset->akses === Aset::LOGIN ? 'wajib login' : 'publik', PHP_EOL);
         printf('Status      : %s%s', $aset->aktif ? 'aktif' : 'nonaktif', PHP_EOL);
-        printf('Folder      : %s%s', $aset->folder, PHP_EOL);
+        if ($aset->sumber === Aset::SUMBER_COMPOSER && $aset->berversi) {
+            printf('Folder bawaan: %s%s', Lingkup::jalurTampil($aset->folderAsal()), PHP_EOL);
+            printf('Folder unggah: %s (versi tambahan dari dashboard)%s', Lingkup::jalurTampil($aset->folder), PHP_EOL);
+        } else {
+            printf('Folder      : %s%s', Lingkup::jalurTampil($aset->folder), PHP_EOL);
+        }
         if ($aset->keterangan !== '') {
             printf('Keterangan  : %s%s', $aset->keterangan, PHP_EOL);
         }
@@ -102,7 +109,7 @@ final class Perintah
         echo 'Versi:' . PHP_EOL;
         foreach (Nama::urutkanTerbaru(array_keys($aset->versi)) as $v) {
             $versi = $aset->versi[$v];
-            printf('  %-20s %-10s %s%s', $v, $versi->sumber, $versi->terbit ? 'terbit' : 'belum terbit', PHP_EOL);
+            printf('  %-20s %-10s %-13s %s%s', $v, $versi->sumber, $versi->terbit ? 'terbit' : 'belum terbit', Lingkup::jalurTampil($versi->folder), PHP_EOL);
         }
 
         return 0;
