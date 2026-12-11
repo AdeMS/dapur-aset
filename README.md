@@ -134,6 +134,32 @@ Bedanya, aset dari `composer.json` inti **tidak berversi**, karena versi paket r
 tertulis `2.12.x-dev`, pada `composer create-project` bahkan `1.0.0+no-version-set`). Alamatnya
 `/aset/adems/dapur/css/style.css?v=<waktu ubah file>`. Foldernya harus berada di dalam folder inti.
 
+## Mencari berkas aset
+
+Berkas bawaan tidak dikumpulkan di satu folder: aset inti ada di `module/App/aset/`, aset modul di folder `aset/`
+paketnya (misalnya `vendor/adems/kabel/aset/`), dan hanya unggahan dari dashboard yang ada di `data/aset/`. Supaya
+tidak perlu menebak, **folder tiap aset ditampilkan** di dua tempat:
+
+- halaman **Aset** di dashboard utama: di bawah nama tiap aset, dan bisa dicari lewat kotak cari;
+- terminal: `php dapur aset daftar` (kolom Folder) dan `php dapur aset info <vendor/aplikasi>`.
+
+Folder ditulis relatif terhadap folder inti Dapur; folder di luar inti ditulis lengkap.
+
+## Mengganti berkas bawaan
+
+Jangan mengubah berkas di dalam `vendor/`: perubahan itu hilang saat paket diperbarui, dan berlaku untuk semua
+website sekaligus. Untuk aset **berversi** dari paket (aset modul, Bootstrap), caranya lewat versi tambahan:
+
+1. Buka aset itu di halaman Aset, buat **versi baru** dengan isi awal disalin dari versi bawaannya.
+2. Ganti berkas yang diinginkan di versi baru itu (unggah berkas bernama sama), lalu **terbitkan**.
+3. Pilih versi itu untuk website yang memerlukannya (bagian versi per website), atau jadikan versi bawaan aset.
+
+Versi tambahan disimpan di `data/aset/<vendor>/<aplikasi>/<versi>/` dan berisi salinan **seluruh** berkas aset itu,
+bukan hanya berkas yang diganti. Saat paketnya diperbarui, versi tambahan tidak ikut berubah: buat versi baru lagi
+bila ingin membawa perubahan paket.
+
+Aset inti (`adems/dapur`) tidak berversi, jadi cara di atas belum berlaku untuknya.
+
 ## Pengaturan
 
 Pengaturan dasar ditulis di file konfigurasi (mis. `config/autoload/aset.local.php`) dan tidak bisa diubah dari
@@ -174,7 +200,12 @@ vendor/bin/dapur-aset terbitkan <vendor/aplikasi> <versi>
 vendor/bin/dapur-aset riwayat [<vendor/aplikasi>] [--jumlah=20]
 ```
 
-Tambahkan `--website=<domain>` untuk website tertentu (paket multi-website).
+Tambahkan `--website=<domain>` untuk website tertentu (paket multi-website). Dengan inti Dapur 2.17 perintah yang sama
+tersedia sebagai `php dapur aset ...`.
+
+`daftar` menampilkan folder tempat berkas tiap aset berada; `info` menampilkan folder bawaan, folder unggahan, dan
+folder tiap versi. Bila database belum diatur atau tidak terjangkau, aset bawaan tetap ditampilkan (aset dan versi
+buatan dashboard tidak).
 
 ## Tabel
 
